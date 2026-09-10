@@ -2,3 +2,17 @@ checkpoint-*/
 *.ckpt
 *.pt
 *.pth
+
+# Model weights and release archives
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.tar
+*.tar.gz
+*.tar.zst
+
+# Fine-tuned / LoRA model directories
+real_uefn_ui_*/
+real_ue_ui_*/
+uefn_ui_*/

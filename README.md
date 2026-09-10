@@ -36,7 +36,7 @@ Large Language Models have demonstrated strong zero-shot translation abilities, 
 
 ## Dataset
 
-The research was conducted using a large-scale professional localization corpus consisting of more than **144 million words** of parallel translation data.
+Initially, the research was conducted using a large-scale professional localization corpus consisting of more than **144 million words** of parallel translation data for English to German. We have added support for 10 more languages with similar high word count data.
 
 During this project, fine-tuning experiments were successfully scaled to:
 
@@ -44,6 +44,20 @@ During this project, fine-tuning experiments were successfully scaled to:
 - Approximately **12 million words** of training data
 
 This represents a substantial increase over previous experiments and helped overcome earlier issues with catastrophic forgetting during fine-tuning.
+
+Additionally, 10 more languages have been tested and finetuned:
+
+- German
+- French
+- Spanish (Spain)
+- Spanish (Latin America)
+- Portuguese (Brazil)
+- Italian
+- Polish
+- Turkish
+- Russian
+- Arabic
+- Japanese
 
 ---
 
@@ -55,8 +69,9 @@ The study compared:
 - ChatGPT-5-mini
 - Base Gemma-3 27B-it
 - Multiple fine-tuned Gemma-3 27B-it variants
+- The newly released Gemma-4 12B, 26B-A4B, and E4B models
 
-The base Gemma model was fine-tuned on progressively larger datasets ranging from 5,000 to 1,000,000 translation segments. 
+The base Gemma models were fine-tuned on progressively larger datasets ranging from 5,000 to 1,000,000 translation segments. 
 Models were evaluated on professionally curated test sets containing stylistically challenging text, puns and creative language.
 Translation quality was assessed using BLEU, chrF, TER metrics
 
@@ -66,7 +81,7 @@ Additionally, translations were reviewed by professional in-house translators.
 
 ## Key Findings
 
-
+### German Dataset on technical documentation and in-game translation strings
 
 | Model            |    BLEU ↑ |    chrF ↑ |     TER ↓ |
 | ---------------- | --------: | --------: | --------: |
@@ -94,15 +109,15 @@ Additionally, translations were reviewed by professional in-house translators.
 
 **Training Data:** The number following each fine-tuning model indicates the number of translation segments used during training (e.g., 5k = 5,000 segments, 100k = 100,000 segments, 1M = 1,000,000 segments).
 
-### Fine-Tuning Significantly Improves Translation Quality
+#### Fine-Tuning Significantly Improves Translation Quality
 
 Fine-tuned models consistently outperformed their base counterparts across all evaluation metrics.
 
-### More Training Data Led to Better Results
+#### More Training Data Led to Better Results
 
 Translation quality improved as the size of the fine-tuning dataset increased. The best-performing model was trained on the largest dataset evaluated.
 
-### Open-Source Models Can Compete with Commercial Systems
+#### Open-Source Models Can Compete with Commercial Systems
 
 After domain-specific fine-tuning, the open-source Gemma-3 model surpassed:
 
@@ -112,9 +127,56 @@ After domain-specific fine-tuning, the open-source Gemma-3 model surpassed:
 
 on all evaluated benchmark datasets.
 
-### Near-Human Translation Quality
+#### Near-Human Translation Quality
 
 Professional translators rated the best-performing model's output as **near human quality**.
+
+### Extension to 10 Additional Languages and More Challenging Domains
+
+We extended the research to **10 additional target languages** and evaluated domain-specific fine-tuning on more challenging translation tasks, including user-interface localization. The corresponding LoRA model weights are available through the repository releases.
+
+#### German
+
+| Dataset Size | Model | BLEU ↑ | chrF ↑ | TER ↓ |
+| ---: | --- | ---: | ---: | ---: |
+| 50 | Gemma-3 27B | 40.35 | 64.51 | 52.89 |
+| 50 | Fine-Tuned | **52.06** | **74.81** | **40.65** |
+| 50 | Fine-Tuned v2 | 51.87 | 74.34 | 40.88 |
+| 100 | Gemma-3 27B | 44.32 | 62.79 | 58.83 |
+| 100 | Fine-Tuned | 51.86 | **71.75** | **46.76** |
+| 100 | Fine-Tuned v2 | **52.34** | 71.70 | 46.89 |
+
+#### Spanish (Spain)
+
+| Dataset Size | Evaluation Set | Model | BLEU ↑ | chrF ↑ | TER ↓ |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 50 | In-training | Fine-Tuned | 61.96 | 77.12 | 30.90 |
+| 50 | Out-of-training | Gemma-3 27B | 50.40 | 68.41 | 36.40 |
+| 50 | Out-of-training | Fine-Tuned | **63.45** | **77.80** | **27.55** |
+| 100 | In-training | Fine-Tuned | 57.53 | 75.77 | 35.08 |
+| 100 | Out-of-training | Fine-Tuned | **67.84** | **82.42** | **26.12** |
+
+#### French
+
+| Dataset Size | Evaluation Set | Model | BLEU ↑ | chrF ↑ | TER ↓ |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 50 | In-training | Gemma-3 27B | 60.07 | 73.58 | 40.13 |
+| 50 | In-training | Fine-Tuned | **76.11** | **87.87** | **22.20** |
+| 50 | Out-of-training | Gemma-3 27B | 45.85 | 68.42 | 44.77 |
+| 50 | Out-of-training | Fine-Tuned | **53.79** | **74.20** | **36.25** |
+| 100 | In-training | Gemma-3 27B | 46.82 | 70.07 | 44.50 |
+| 100 | In-training | Fine-Tuned | **62.42** | **79.00** | **30.30** |
+| 100 | Out-of-training | Gemma-3 27B | 44.06 | 66.02 | 46.77 |
+| 100 | Out-of-training | Fine-Tuned | **54.41** | **74.29** | **35.14** |
+
+#### Portuguese (Brazil)
+
+| Dataset Size | Evaluation Set | Model | BLEU ↑ | chrF ↑ | TER ↓ |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 50 | In-training | Fine-Tuned | **69.31** | **83.70** | **20.22** |
+| 50 | Out-of-training | Fine-Tuned | 63.35 | 78.89 | 29.02 |
+| 100 | In-training | Fine-Tuned | 59.12 | 76.84 | 27.92 |
+| 100 | Out-of-training | Fine-Tuned | 55.82 | 73.66 | 35.77 |
 
 ---
 
