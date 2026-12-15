@@ -296,11 +296,11 @@ The fine-tuned LoRA adapters are available through the following repository rele
 
 Both specialised German article correction models have been added to the [repository releases](https://github.com/JohannesSchwenzer/hpi-ki-service-centre-llm-machine-translation/releases).
 
-| Model | Description |
-|---|---|
-| GBERT D | Specialised German article correction model with high precision and a low false correction rate |
-| GBERT E | Independently trained article correction model with the highest recall in our benchmark |
-| GBERT D/E Agreement | Combined inference using both published GBERT models to maximise correction reliability |
+| Model | Precision ↑ | Recall ↑ | F₀.₅ ↑ | Download |
+|---|---:|---:|---:|---|
+| GBERT D | 98.99% | 95.71% | 98.31% | [Model weights](../../releases/tag/gbert-article-correction-d-v1.0) |
+| GBERT E | 98.76% | 96.09% | 98.22% | [Model weights](../../releases/tag/gbert-article-correction-e-v1.0) |
+| GBERT D/E Agreement | **99.39%** | 94.38% | **98.34%** | Requires both models |
 
 The models can be used independently or combined through the agreement mechanism described above.
 
